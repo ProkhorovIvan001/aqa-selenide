@@ -16,15 +16,15 @@ public class OrderCardTest {
         open("http://localhost:9999");
 
         $("[data-test-id='city'] input").setValue("Казань");
-        $(".menu-item").shouldBe(visible).click();
+        $(".menu-item").click();
 
         String date = LocalDate.now().plusDays(3)
                 .format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
         $("[data-test-id='date'] input").doubleClick().press(Keys.BACK_SPACE);
         $("[data-test-id='date'] input").setValue(date);
 
-        $("input[name='name']").setValue("Иван Петров");
-        $("input[name='phone']").setValue("+79999999999");
+        $("[data-test-id='name'] input").setValue("Иван Петров");
+        $("[data-test-id='phone'] input").setValue("+79999999999");
 
         $("[data-test-id='agreement']").click();
 
@@ -32,6 +32,7 @@ public class OrderCardTest {
 
         $("[data-test-id='notification']")
                 .shouldBe(visible, Duration.ofSeconds(15))
-                .shouldHave(text("Успешно"));
+                .shouldHave(text("Успешно"))
+                .shouldHave(text(date));
     }
 }
