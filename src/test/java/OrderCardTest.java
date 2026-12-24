@@ -32,7 +32,6 @@ public class OrderCardTest {
 
         $("[data-test-id='notification']")
                 .shouldBe(visible, Duration.ofSeconds(15))
-                .shouldHave(text("Успешно"))
-                .shouldHave(text(date));
+                .shouldHave(text("Успешно! Встреча успешно забронирована на " + date));
     }
 }
